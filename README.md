@@ -2,6 +2,10 @@
 
 # Google News Scraper with HasData API
 
+To get Google News results as JSON in your own code, use the [Google News API](https://hasdata.com/apis/google-news-api?utm_source=github&utm_medium=syndication&utm_campaign=google-news-scraper-app) from HasData.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=google-news-scraper-app) | [API documentation](https://docs.hasdata.com/apis/google-serp/news?utm_source=github&utm_medium=syndication&utm_campaign=google-news-scraper-app)
+
 [![HasData\_banner](media/banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme)
 
 This Streamlit app lets you scrape **Google News** directly using the **HasData Google News API**. 
