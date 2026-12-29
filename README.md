@@ -9,6 +9,10 @@ You can choose a topic, set search keywords, filter by country, language, or sor
 
 It’s useful for researchers, analysts, developers, or anyone who needs organized news data without coding.
 
+The app reads `newsResults` from the [HasData Google News API](https://hasdata.com/apis/google-news-api?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme-link), so you need a HasData API key to run it.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme-link) · [API documentation](https://docs.hasdata.com/apis/google-serp/news?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme-link)
+
 ## 🚀 What This App Does
 
 You provide your HasData API key, select a topic or use a custom TopicToken, optionally fill section, publication, or story tokens, and define filters for country, language, and sort order.
