@@ -27,15 +27,16 @@ with col1:
         {"title":"Health","topicToken":"CAAqIQgKIhtDQkFTRGdvSUwyMHZNR3QwTlRFU0FtVnVLQUFQAQ"}
     ]
 
-    topic_titles = [t["title"] for t in topics] + ["Custom"]
-    topic_choice = st.selectbox("Topic Token", topic_titles, index=1)
+    # The API takes one of q, topicToken, publicationToken and storyToken per request, so no topic is picked by default
+    topic_titles = ["None"] + [t["title"] for t in topics] + ["Custom"]
+    topic_choice = st.selectbox("Topic Token", topic_titles, index=0)
 
     if topic_choice == "Custom":
         topicToken = st.text_input("Enter your custom TopicToken", "")
     else:
         topicToken = next((t["topicToken"] for t in topics if t["title"] == topic_choice), "")
 
-    sectionToken = st.text_input("Section Token", "")
+    sectionToken = st.text_input("Section Token (with a topic or a publication)", "")
     publicationToken = st.text_input("Publication Token", "")
 
 with col2:
@@ -44,17 +45,25 @@ with col2:
     country_name = st.selectbox("Country (gl)", list(country_map.keys()), index=0)
     gl = country_map[country_name]
 
-    language_map = {"English (US)":"en","English (UK)":"en-gb","German":"de","French":"fr","Spanish":"es","Hindi":"hi"}
+    language_map = {"English":"en","German":"de","French":"fr","Spanish":"es","Hindi":"hi"}
     language_name = st.selectbox("Language (hl)", list(language_map.keys()), index=0)
     hl = language_map[language_name]
 
     sort_map = {"Relevance":0, "Date":1}
-    so_name = st.selectbox("Sort Order (so)", list(sort_map.keys()), index=0)
+    so_name = st.selectbox("Sort Order (so, with a story token)", list(sort_map.keys()), index=0)
     so = sort_map[so_name]
 
 raw_params = {"q":q,"gl":gl,"hl":hl,"topicToken":topicToken,"sectionToken":sectionToken,
-              "publicationToken":publicationToken,"storyToken":storyToken,"so":so}
+              "publicationToken":publicationToken,"storyToken":storyToken,"so":so if storyToken else None}
 params = {k:v for k,v in raw_params.items() if v}
+
+# The parameter rules of the Google News API: https://docs.hasdata.com/apis/google-serp/news
+chosen = [name for name, v in (("keyword", q), ("topic", topicToken), ("publication", publicationToken), ("story", storyToken)) if v]
+problem = None
+if len(chosen) > 1:
+    problem = f"Use one of keyword, topic, publication or story per search, not {' and '.join(chosen)}. Set Topic Token to None to search by keyword."
+elif sectionToken and not (topicToken or publicationToken):
+    problem = "Section Token works only together with a topic or a publication."
 
 if "rows" not in st.session_state:
     st.session_state.rows = None
@@ -62,17 +71,26 @@ if "rows" not in st.session_state:
 if st.button("Scrape News"):
     if not api_key:
         st.error("API Key is required.")
+    elif problem:
+        st.error(problem)
     else:
         headers = {"Content-Type":"application/json","x-api-key":api_key}
         url = "https://api.hasdata.com/scrape/google/news"
 
         try:
             resp = requests.get(url, params=params, headers=headers)
-            resp.raise_for_status()
-            data = resp.json()
-        except Exception as e:
+        except requests.RequestException as e:
             st.error(f"Request failed: {e}")
             st.stop()
+        if resp.status_code != 200:
+            try:
+                body = resp.json()
+                detail = "; ".join(e.get("message", "") for e in body.get("errors", [])) or body.get("message", "")
+            except ValueError:
+                detail = resp.text[:300]
+            st.error(f"HasData API returned {resp.status_code}: {detail}")
+            st.stop()
+        data = resp.json()
 
         rows = []
         for item in data.get("newsResults", []):

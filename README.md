@@ -5,7 +5,7 @@
 [![HasData\_banner](media/banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme)
 
 This Streamlit app lets you scrape **Google News** directly using the **HasData Google News API**. 
-You can choose a topic, set search keywords, filter by country, language, or sort order, and fetch structured news data. The results can be previewed in the app and downloaded as JSON or CSV.
+You can search by keyword or pick a topic, publication or story, filter by country and language, and fetch structured news data. The results can be previewed in the app and downloaded as JSON or CSV.
 
 It’s useful for researchers, analysts, developers, or anyone who needs organized news data without coding.
 
@@ -15,7 +15,7 @@ The app reads `newsResults` from the [HasData Google News API](https://hasdata.c
 
 ## 🚀 What This App Does
 
-You provide your HasData API key, select a topic or use a custom TopicToken, optionally fill section, publication, or story tokens, and define filters for country, language, and sort order.
+You provide your HasData API key, then either type a keyword or choose a topic (or a custom TopicToken), a publication or a story token, and set the country and language. The API takes one of these four per search; a section token goes with a topic or a publication, and the sort order with a story.
 [![Preview](media/news.png)](https://news-scraper-hasdata.streamlit.app/)
 The app sends your query to HasData’s API, fetches the results, and shows them in a clean table with all relevant fields like title, link, source, authors, thumbnails, and stories JSON.
 
@@ -39,7 +39,7 @@ Replace `app.py` with your filename if different.
 
 ## How It Works
 
-Enter your API key and choose your query parameters. You can select one of the predefined topics or provide a custom TopicToken. You can also filter by country, language, and sort order. Press **Scrape News** to fetch the results.
+Enter your API key and choose your query parameters: a keyword, one of the predefined topics, a custom TopicToken, a publication or a story token (one of them per search). You can also filter by country and language. Press **Scrape News** to fetch the results; if the API refuses a combination, the app shows its reason.
 
 Each news item includes:
 
@@ -62,8 +62,8 @@ These examples are for **educational purposes** only. Learn more about [the lega
 
 ## 📎 More Resources
 
-* [Scraping Google News: The 2025 Python Guide](https://hasdata.com/blog/web-scraping-google-news?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme)
-* [HasData Google News API](https://hasdata.com/google-news-api?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme)
+* [How to Build a Google News Scraper in Python](https://hasdata.com/blog/web-scraping-google-news?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme)
+* [HasData Google News API](https://hasdata.com/apis/google-news-api?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme)
 * [Join the community on Discord](https://hasdata.com/join-discord?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-google-news&utm_content=google-news-scraper-app-readme)
 
 * [Star this repo if helpful ⭐](#)
